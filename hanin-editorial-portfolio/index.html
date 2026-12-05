@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hanin Harbaoui — Portfolio | Electrical, Automation &amp; IoT Engineer</title>
+  <meta
+    name="description"
+    content="Editorial engineering portfolio of Hanin Harbaoui — Electrical & Automation Engineering (EPS), Research Master (ENISo), Industrial PLC/HMI, Altium PCB, ESP32 IoT & Android."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ==================== TOP NAVIGATION ==================== -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-logo">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>HANIN HARBAOUI</span>
+      </a>
+
+      <div class="nav-right">
+        <nav id="nav-links" class="nav-links" aria-label="Primary Navigation">
+          <a href="#home" class="active" data-i18n="nav.home">HOME</a>
+          <a href="#about" data-i18n="nav.about">ABOUT</a>
+          <a href="#services" data-i18n="nav.services">SERVICES</a>
+          <a href="#projects" data-i18n="nav.projects">PROJECTS</a>
+          <a href="#play" data-i18n="nav.play">PLAY</a>
+          <a href="#contact" data-i18n="nav.contact">CONTACT</a>
+        </nav>
+
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn is-active" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="fr" aria-pressed="false">FR</button>
+        </div>
+
+        <button
+          type="button"
+          id="mobile-toggle"
+          class="mobile-toggle"
+          aria-expanded="false"
+          aria-controls="nav-links"
+          aria-label="Toggle Menu"
+        >
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO / PORTFOLIO + PARTICLE PORTRAIT ==================== -->
+    <section id="home" class="hero-section">
+      <canvas id="hero-particle-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero-top-meta">
+        <span class="status-chip">
+          <span class="dot" aria-hidden="true"></span>
+          <span data-i18n="hero.status">AVAILABLE FOR INTERNSHIPS &amp; R&amp;D</span>
+        </span>
+        <span data-i18n="hero.coords">35.8256° N, 10.6084° E · SOUSSE, TN</span>
+      </div>
+
+      <div class="container hero-overlay">
+        <div class="hero-headline-wrap">
+          <div class="hero-eyebrow" data-i18n="hero.eyebrow">HANIN HARBAOUI · ELECTRICAL &amp; AUTOMATION</div>
+          <h1 class="hero-title">
+            <span data-i18n="hero.title">PORTFOLIO</span><span class="accent-dot">.</span>
+          </h1>
+
+          <div class="hero-bottom-bar">
+            <div class="hero-role">
+              <p class="hero-role-title" data-i18n="hero.roleTitle">
+                Electrical, Automation &amp; Embedded IoT Engineer
+              </p>
+              <p class="hero-role-sub" data-i18n="hero.roleSub"></p>
+            </div>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-accent" data-i18n="hero.ctaPrimary">Explore Projects</a>
+              <a href="assets/CV_Hanin_Harbaoui.pdf" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="hero.ctaSecondary">
+                Open CV PDF
+              </a>
+            </div>
+          </div>
+
+          <div style="margin-top: 18px;">
+            <span class="scroll-cue" data-i18n="hero.scrollHint">MOVE CURSOR OVER PORTRAIT · SCROLL TO DISPERSE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTRO SECTION ==================== -->
+    <section id="about" class="section-block">
+      <div class="container intro-grid">
+        <div class="intro-left reveal">
+          <span class="section-tag" data-i18n="intro.tag">01 // PROFILE &amp; CREDENTIALS</span>
+          <h2 class="intro-heading" data-i18n="intro.heading">Intro</h2>
+
+          <div class="intro-portrait-card">
+            <div class="intro-portrait-frame">
+              <img src="assets/hanin-harbaoui.jpg" alt="Hanin Harbaoui" />
+            </div>
+            <div class="intro-identity-block">
+              <h3 class="intro-identity-name">Hanin Harbaoui</h3>
+              <p class="intro-identity-schools">EPS · ENISo · ISET Radès</p>
+              <p class="intro-identity-loc" data-i18n="intro.cardLoc">Sousse, Tunisia 4054 · Open to Internships &amp; PFE</p>
+              <p class="intro-identity-langs" data-i18n="intro.cardLangs">AR (Native) · EN (C1) · FR (C1) · IT (A2) · DE (A1)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="intro-card reveal">
+          <p class="intro-lead" data-i18n="intro.lead"></p>
+          <p class="intro-body" data-i18n="intro.body"></p>
+
+          <div id="intro-metrics" class="intro-metrics"></div>
+
+          <div id="cred-tabs" class="cred-tabs"></div>
+          <div id="cred-list" class="cred-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WHAT WE CAN DO ==================== -->
+    <section id="services" class="section-block">
+      <div class="container">
+        <div id="keyword-cloud" class="keyword-cloud reveal"></div>
+
+        <span class="section-tag reveal" data-i18n="services.tag">02 // CORE CAPABILITIES</span>
+        <h2 class="big-section-title reveal" data-i18n="services.title">WHAT WE CAN DO</h2>
+
+        <div id="capabilities-list" class="capabilities-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURED ENGINEERING ==================== -->
+    <section id="projects" class="section-block">
+      <div class="container">
+        <div class="featured-header reveal">
+          <div>
+            <span class="section-tag" data-i18n="projects.tag">03 // SELECTED SYSTEMS</span>
+            <h2 class="big-section-title" style="margin-bottom: 0;" data-i18n="projects.title">
+              FEATURED ENGINEERING
+            </h2>
+          </div>
+
+          <div id="filter-row" class="filter-row"></div>
+        </div>
+
+        <div id="featured-stack" class="featured-stack"></div>
+
+        <div class="more-projects-title reveal" data-i18n="projects.moreTitle">
+          MORE ACADEMIC &amp; SOCIOCULTURAL BUILDS
+        </div>
+        <div id="mini-projects-grid" class="mini-projects-grid reveal"></div>
+      </div>
+    </section>
+
+    <!-- ==================== BREAK IT IF YOU CAN (DOT MATRIX) ==================== -->
+    <section id="play" class="section-block play-section">
+      <div class="container">
+        <div class="play-topbar reveal">
+          <div>
+            <span class="section-tag" data-i18n="play.tag">04 // INTERACTIVE SANDBOX</span>
+            <h2 class="play-title" data-i18n="play.title">BREAK IT IF YOU CAN</h2>
+          </div>
+          <div id="play-controls" class="play-controls"></div>
+        </div>
+
+        <div class="dot-stage reveal">
+          <canvas id="dot-matrix-canvas"></canvas>
+          <div class="dot-stage-hint">
+            <span data-i18n="play.hintLeft">DRAG OR HOVER ACROSS THE PIXEL MATRIX</span>
+            <span data-i18n="play.hintRight">SPRING PHYSICS · REAL-TIME CANVAS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FINAL FOOTER / CONTACT ==================== -->
+  <footer id="contact" class="footer-section">
+    <div class="container">
+      <div class="footer-grid reveal">
+        <div>
+          <h2 class="footer-cta-title">
+            <span data-i18n="footer.titlePrefix">LET'S BUILD</span><br />
+            <span class="accent" data-i18n="footer.titleAccent">INTELLIGENT SYSTEMS.</span>
+          </h2>
+          <p class="footer-lead" data-i18n="footer.lead"></p>
+
+          <div class="hero-actions">
+            <a href="mailto:haninharbaoui34@gmail.com" class="btn btn-accent" data-i18n="footer.ctaEmail">
+              GET IN TOUCH
+            </a>
+            <button type="button" id="copy-email-btn" class="btn btn-outline" data-i18n="footer.ctaCopy">
+              COPY EMAIL
+            </button>
+            <a href="assets/CV_Hanin_Harbaoui.pdf" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="footer.ctaCv">
+              OPEN CV PDF
+            </a>
+          </div>
+        </div>
+
+        <aside class="contact-card" aria-label="Contact Details">
+          <div>
+            <div class="contact-block-label" data-i18n="footer.contactEmailLbl">DIRECT EMAIL</div>
+            <div class="contact-block-val">
+              <a href="mailto:haninharbaoui34@gmail.com">haninharbaoui34@gmail.com</a>
+            </div>
+          </div>
+
+          <div>
+            <div class="contact-block-label" data-i18n="footer.contactPhoneLbl">PHONE &amp; WHATSAPP</div>
+            <div class="contact-block-val">
+              <a href="tel:+21692978717">+216 92 978 717</a> ·
+              <a href="https://www.linkedin.com/in/hanin-harbaoui" target="_blank" rel="noopener">LinkedIn</a> ·
+              <a href="https://github.com/Hanin-Harbaoui" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+
+          <div>
+            <div class="contact-block-label" data-i18n="footer.contactLocLbl">LOCATION &amp; AVAILABILITY</div>
+            <div class="contact-block-val" data-i18n="footer.contactLocVal">
+              Sousse, Tunisia 4054 · Available for Internships &amp; R&amp;D
+            </div>
+          </div>
+
+          <div>
+            <div class="contact-block-label" data-i18n="footer.contactLangLbl">LANGUAGES</div>
+            <div class="contact-block-val" data-i18n="footer.contactLangVal">
+              Arabic (Native) · English (C1) · French (C1) · Italian (A2) · German (A1)
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer.copyright">© 2026 Hanin Harbaoui · Electrical &amp; Automation Engineering Portfolio.</span>
+        <span data-i18n="footer.localReady">100% Standalone Local Build</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/portrait-data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
