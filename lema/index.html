@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEMA® · Hanin Harbaoui — Electrical &amp; Automation Portfolio</title>
+  <meta
+    name="description"
+    content="Avant-garde interactive portfolio of Hanin Harbaoui (LEMA® Edition) — Electrical & Automation Engineering, Altium PCB, ESP32, MATLAB/Simulink, LabVIEW & MQTT."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ================= 6-COLUMN BACKGROUND GRID ================= -->
+  <div class="bg-grid-overlay" aria-hidden="true">
+    <div class="bg-grid-col"></div>
+    <div class="bg-grid-col"></div>
+    <div class="bg-grid-col"></div>
+    <div class="bg-grid-col"></div>
+    <div class="bg-grid-col"></div>
+    <div class="bg-grid-col"></div>
+  </div>
+
+  <!-- ================= PRELOADER (0% -> 100% + STAIRCASE REVEAL) ================= -->
+  <div id="lema-preloader" class="lema-preloader" aria-hidden="true">
+    <div class="preloader-col"></div>
+    <div class="preloader-col"></div>
+    <div class="preloader-col"></div>
+    <div class="preloader-col"></div>
+    <div class="preloader-col"></div>
+    <div class="preloader-col"></div>
+    <div class="preloader-counter">
+      <span id="preloader-percent" class="preloader-percent">0%</span>
+      <span class="preloader-bar"></span>
+    </div>
+  </div>
+
+  <!-- ================= FIXED MINIMALIST HUD ================= -->
+  <header class="lema-hud">
+    <div class="hud-top">
+      <a href="#hero-scroll-track" class="lema-logo" aria-label="LEMA Home">
+        <span>LEMA</span><span class="lema-reg">®</span><span class="lema-red-dot" aria-hidden="true"></span>
+      </a>
+
+      <div class="hud-nav-wrap">
+        <nav class="hud-nav" aria-label="Primary Navigation">
+          <a href="#works">WORKS</a>
+          <a href="#about">ABOUT</a>
+          <a href="#services">SERVICES</a>
+          <a href="#contact">CONTACT</a>
+        </nav>
+
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn is-active" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="fr" aria-pressed="false">FR</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="hud-mid-left" aria-hidden="true">
+    <div class="hud-red-rule"></div>
+    <p class="hud-statement">
+      BOLD IDEAS THAT<br />
+      INSPIRE ACTION
+    </p>
+  </div>
+
+  <div class="hud-bottom-left">
+    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">TWITTER</a>
+    <a href="https://www.linkedin.com/in/hanin-harbaoui" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+  </div>
+
+  <div class="hud-bottom-right">
+    <div id="alter-ego-controls" class="alter-ego-controls" role="group" aria-label="Alter-Ego Variant">
+      <button type="button" class="alter-btn is-active" data-alter-variant="samurai" aria-pressed="true">
+        01 SAMURAI
+      </button>
+      <button type="button" class="alter-btn" data-alter-variant="visor" aria-pressed="false">
+        02 VISOR
+      </button>
+    </div>
+    <button type="button" id="hero-scroll-cue" class="hero-scroll-cue" data-phase="zenith">
+      SCROLL · TRANSFORM ↓
+    </button>
+  </div>
+
+  <!-- ================= SCROLL-DRIVEN HERO TRANSITION ================= -->
+  <section id="hero-scroll-track" class="hero-scroll-track" aria-label="Interactive Hero Showcase">
+    <div class="hero-sticky-stage">
+      <!-- State 0%: Zenithal top-down view on crimson square -->
+      <div id="hero-zenith-layer" class="hero-layer zenith-layer">
+        <div class="zenith-frame">
+          <img src="assets/hanin-zenith-red.jpg" alt="Zenithal studio view on crimson square" />
+          <div class="zenith-red-accent" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- State 100%: Bust portrait + Organic Liquid Cursor Reveal Mask -->
+      <div id="hero-portrait-layer" class="hero-layer portrait-layer">
+        <div id="portrait-stage" class="portrait-stage">
+          <canvas id="reveal-mask-canvas" aria-label="Interactive portrait of Hanin Harbaoui with alter-ego hover reveal"></canvas>
+          <span class="portrait-nameplate">HANIN HARBAOUI · EPS</span>
+          <span class="portrait-hint">MOVE CURSOR OVER PORTRAIT TO REVEAL ALTER-EGO</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PORTFOLIO SECTIONS BELOW HERO ================= -->
+  <main class="portfolio-content">
+    <!-- WORKS (PROJECTS) -->
+    <section id="works" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="projects.tag">ACADEMIC &amp; INDUSTRIAL SYSTEMS</span>
+          <h2 class="section-title" data-i18n="projects.title">Featured Engineering Projects</h2>
+          <p class="section-subtitle" data-i18n="projects.subtitle"></p>
+        </div>
+
+        <div class="filter-bar reveal" role="group" aria-label="Project Category Filters">
+          <button type="button" class="filter-btn is-active" data-filter="all" data-i18n="projects.filters.all">
+            All Systems
+          </button>
+          <button type="button" class="filter-btn" data-filter="automation" data-i18n="projects.filters.automation">
+            Automation &amp; Sensors
+          </button>
+          <button type="button" class="filter-btn" data-filter="iot" data-i18n="projects.filters.iot">
+            ESP32 &amp; MQTT IoT
+          </button>
+          <button type="button" class="filter-btn" data-filter="electrical" data-i18n="projects.filters.electrical">
+            PCB &amp; Electrical Power
+          </button>
+        </div>
+
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT (PROFILE, EXPERIENCE, EDUCATION & CERTIFICATIONS) -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="experience.tag">INDUSTRIAL TRACK RECORD</span>
+          <h2 class="section-title" data-i18n="experience.title">Engineering Experience</h2>
+          <p class="section-subtitle" data-i18n="experience.subtitle"></p>
+        </div>
+
+        <div class="about-profile-strip reveal">
+          <div class="about-avatar">
+            <img id="profile-photo" src="assets/hanin-portrait-dark.jpg" alt="Hanin Harbaoui" />
+          </div>
+          <div>
+            <h3 class="about-bio-name" data-profile-name>Hanin Harbaoui</h3>
+            <p class="about-bio-text" data-i18n="hero.subtitle"></p>
+            <div id="hero-metrics" class="hero-metrics"></div>
+          </div>
+        </div>
+
+        <div id="experience-list" class="timeline"></div>
+
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="education.tag">ACADEMIC &amp; CERTIFICATIONS</span>
+          <h2 class="section-title" data-i18n="education.title">Education &amp; MathWorks Certifications</h2>
+        </div>
+
+        <div id="education-grid" class="education-grid"></div>
+
+        <div class="certifications-panel reveal">
+          <h3 class="skill-category" data-i18n="certificationsTitle">Certifications (04/2026)</h3>
+          <div id="certifications-grid" class="cert-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES (LIVE LAB + TECHNICAL STACK + LANGUAGES) -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="sandbox.tag">INTERACTIVE ARCHITECTURE</span>
+          <h2 class="section-title" data-i18n="sandbox.title">Real-Time Automation &amp; Cloud Telemetry Lab</h2>
+          <p class="section-subtitle" data-i18n="sandbox.subtitle"></p>
+        </div>
+
+        <div class="lab-shell reveal">
+          <div id="pipeline-nodes" class="pipeline-nodes"></div>
+
+          <div class="lab-workspace">
+            <div class="lab-card">
+              <div class="stage-detail-header">
+                <h3 id="stage-detail-title">Sensors &amp; Pneumatic Actuators</h3>
+                <span id="stage-detail-tech" class="stage-chip">24V Capacitive / Relays</span>
+              </div>
+              <p id="stage-detail-desc" class="stage-detail-desc"></p>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="lab-setpoint" data-i18n="sandbox.setpointLabel">Target Setpoint (RPM / °C)</label>
+                  <span id="lab-setpoint-val" class="control-val">1450 RPM</span>
+                </div>
+                <input id="lab-setpoint" type="range" min="800" max="2400" step="25" value="1450" />
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="lab-noise" data-i18n="sandbox.noiseLabel">Grid Noise Level</label>
+                  <span id="lab-noise-val" class="control-val">±8 RPM</span>
+                </div>
+                <input id="lab-noise" type="range" min="0" max="35" step="1" value="8" />
+              </div>
+
+              <div class="lab-btn-row">
+                <button type="button" id="lab-inject-fault" class="btn btn-amber" data-i18n="sandbox.injectFault">
+                  Inject Load Disturbance
+                </button>
+                <button type="button" id="lab-reset-loop" class="btn btn-secondary" data-i18n="sandbox.resetLoop">
+                  Stabilize Loop
+                </button>
+              </div>
+
+              <div class="sparkline-box">
+                <canvas id="lab-sparkline"></canvas>
+              </div>
+            </div>
+
+            <div class="lab-card">
+              <div class="json-header">
+                <span data-i18n="sandbox.packetTitle">LIVE MQTT → FIREBASE PAYLOAD</span>
+                <span>QoS 1 · SYNCED</span>
+              </div>
+              <pre id="lab-json-preview" class="json-preview"></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="skills.tag">TECHNICAL MATRIX</span>
+          <h2 class="section-title" data-i18n="skills.title">Engineering Stack, Languages &amp; Soft Skills</h2>
+          <p class="section-subtitle" data-i18n="skills.subtitle"></p>
+        </div>
+
+        <div id="skills-grid" class="skills-grid"></div>
+
+        <div class="skills-extra-grid">
+          <div class="skill-card reveal">
+            <h3 class="skill-category" data-i18n="languagesTitle">Languages</h3>
+            <div id="languages-list" class="skill-bars"></div>
+          </div>
+          <div class="skill-card reveal">
+            <h3 class="skill-category" data-i18n="softSkillsTitle">Soft Skills</h3>
+            <div id="soft-skills-list" class="soft-skills-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="contact.tag">INITIATE CONNECTION</span>
+          <h2 class="section-title" data-i18n="contact.title">Let's Build Reliable Systems Together</h2>
+          <p class="section-subtitle" data-i18n="contact.subtitle"></p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-panel reveal">
+            <div class="contact-item">
+              <span class="contact-label">EMAIL</span>
+              <span id="contact-email-display" class="contact-value">haninharbaoui34@gmail.com</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">PHONE</span>
+              <a id="contact-phone-display" href="tel:+21692978717" class="contact-value">+216 92 978 717</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">LOCATION</span>
+              <span id="contact-location-text" class="contact-value">Sousse, Tunisia 4054</span>
+            </div>
+
+            <div class="contact-actions">
+              <button type="button" id="copy-email-btn" class="btn btn-primary" data-i18n="contact.copyEmail">
+                Copy Email
+              </button>
+              <button type="button" id="print-cv-btn" class="btn btn-secondary" data-i18n="contact.printCv">
+                Print / Save PDF Summary
+              </button>
+            </div>
+
+            <div class="contact-actions">
+              <a id="social-linkedin" href="https://www.linkedin.com/in/hanin-harbaoui" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                LinkedIn ↗
+              </a>
+            </div>
+          </div>
+
+          <form id="contact-form" class="contact-panel contact-form reveal">
+            <div class="form-row-2">
+              <input
+                id="form-name"
+                class="input-field"
+                type="text"
+                required
+                data-i18n-placeholder="contact.formName"
+                placeholder="Your Name"
+              />
+              <input
+                id="form-email"
+                class="input-field"
+                type="email"
+                required
+                data-i18n-placeholder="contact.formEmail"
+                placeholder="Email Address"
+              />
+            </div>
+            <input
+              id="form-subject"
+              class="input-field"
+              type="text"
+              required
+              data-i18n-placeholder="contact.formSubject"
+              placeholder="Internship, Research, or Project Topic"
+            />
+            <textarea
+              id="form-message"
+              class="input-field"
+              required
+              data-i18n-placeholder="contact.formMessage"
+              placeholder="Tell me about your team, system, or opportunity..."
+            ></textarea>
+            <button type="submit" class="btn btn-primary" data-i18n="contact.formSubmit">
+              Transmit Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span data-profile-name>Hanin Harbaoui</span> · 2026</span>
+      <span data-i18n="footer.note">Hanin Harbaoui · Electrical &amp; Automation Engineering Portfolio · Sousse, Tunisia</span>
+    </div>
+  </footer>
+
+  <!-- ================= PROJECT CASE STUDY MODAL ================= -->
+  <div id="project-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span id="modal-code" class="project-code">PRJ-01</span>
+          <h3 id="modal-title" class="project-title">Project Title</h3>
+        </div>
+        <button type="button" id="modal-close-btn" class="modal-close" data-i18n="projects.modalClose">Close</button>
+      </div>
+
+      <p id="modal-summary" class="project-summary"></p>
+
+      <div class="modal-block">
+        <h4 id="modal-problem-label">Engineering Objective</h4>
+        <p id="modal-problem"></p>
+      </div>
+
+      <div class="modal-block">
+        <h4 id="modal-solution-label">Architecture &amp; Implementation</h4>
+        <p id="modal-solution"></p>
+      </div>
+
+      <div class="modal-block">
+        <h4 id="modal-impact-label">Technical Highlights</h4>
+        <ul id="modal-impact"></ul>
+      </div>
+
+      <div class="modal-block">
+        <h4 id="modal-stack-label">Tools &amp; Technologies</h4>
+        <div id="modal-stack" class="tag-row"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/hero-lema.js"></script>
+  <script defer src="js/pipeline.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
